@@ -1,0 +1,30 @@
+name: ledgerlink-mcp
+description: "MCP server for QuickBooks Online — manage invoices, customers, expenses, and reports via AI"
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      QB_CLIENT_ID:
+        type: string
+        description: "QuickBooks OAuth Client ID"
+      QB_CLIENT_SECRET:
+        type: string
+        description: "QuickBooks OAuth Client Secret"
+      QB_ENVIRONMENT:
+        type: string
+        enum: ["sandbox", "production"]
+        default: "sandbox"
+    required:
+      - QB_CLIENT_ID
+      - QB_CLIENT_SECRET
+  commandFunction: |
+    (config) => ({
+      command: "npx",
+      args: ["ledgerlink-mcp"],
+      env: {
+        QB_CLIENT_ID: config.QB_CLIENT_ID,
+        QB_CLIENT_SECRET: config.QB_CLIENT_SECRET,
+        QB_ENVIRONMENT: config.QB_ENVIRONMENT || "sandbox"
+      }
+    })
